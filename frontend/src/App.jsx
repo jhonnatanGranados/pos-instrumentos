@@ -95,7 +95,8 @@ export default function App() {
             page={page} collapsed={collapsed} open={menuOpen} expanded={wide ? !collapsed : menuOpen}
             onToggle={wide ? toggleCollapsed : () => setMenuOpen(!menuOpen)} onClose={() => setMenuOpen(false)} counts={counts}
           />
-          <div key={page} className="flex min-w-0 flex-1 flex-col overflow-y-auto">
+          {/* Con el menú oculto se deja un margen para que la flecha no tape nada. */}
+          <div key={page} className={`flex min-w-0 flex-1 flex-col overflow-y-auto transition-[padding] duration-200 ${collapsed ? 'md:pl-10' : ''}`}>
             {state.status === 'offline' && (
               <p role="alert" className="bg-sunk px-4 py-2 text-sm text-warn">Sin conexión con el servidor. Lo que ves puede no estar al día y no se podrá guardar.</p>
             )}
