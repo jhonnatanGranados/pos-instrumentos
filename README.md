@@ -1,42 +1,66 @@
 # Punto de venta para tienda de instrumentos
 
-React 19, Tailwind CSS 4, Lucide React y Vite. No necesita servidor ni base de datos: guarda todo en `localStorage`.
+Caja, inventario con números de serie, garantías, taller, historial de ventas y clientes.
 
-## Usarla sin instalar nada
+| Parte | Tecnología |
+|---|---|
+| Servidor | Node, Express 5, JavaScript |
+| ORM | Sequelize 6 |
+| Base de datos | PostgreSQL 17, en tercera forma normal ([diagrama y explicación](docs/base-de-datos.md)) |
+| Interfaz | React 19, Tailwind CSS 4, Vite |
+| Despliegue | Docker Compose |
 
-Abre `punto-de-venta.html` en el navegador. Es la app completa en un solo archivo.
+## Levantarlo con Docker
 
-## Trabajar con el código
+1. Abre Docker Desktop y espera a que indique que está activo.
+2. Copia `.env.example` como `.env` y escribe una clave en `DB_PASSWORD`.
+3. Ejecuta `docker compose up --build -d`.
+4. Entra a <http://localhost:5173>.
+
+La primera vez se crean las tablas y los datos de ejemplo. `docker compose down` lo apaga sin borrar los datos.
+
+## Levantarlo sin Docker
 
 Requiere Node 22 o posterior.
 
 ```bash
-npm install
-npm run dev      # desarrollo en http://localhost:5173
-npm run build    # genera dist/index.html, un solo archivo
-npm test         # pruebas de las reglas del negocio
+npm run setup    # solo la primera vez
+npm start        # http://localhost:5173
 ```
 
-## Estructura
+Usa PGlite, un PostgreSQL que corre dentro de Node. Los datos quedan en la carpeta `.pos-instrumentos` del usuario y son distintos de los de Docker.
 
-| Carpeta | Contenido |
+Para editar la interfaz y ver los cambios al instante, deja `npm start` abierto y ejecuta `npm run dev` en otra terminal (<http://localhost:5174>). `npm test` corre las pruebas.
+
+## Arquitectura MVC
+
+Una petición recorre: ruta, controlador, servicio, modelo y vista.
+
+| Capa | Carpeta | Qué hace |
+|---|---|---|
+| Modelo | `backend/src/models` | Tablas y relaciones con Sequelize |
+| Vista | `backend/src/views` y `frontend/src` | Forma del JSON que se entrega y las pantallas de React |
+| Controlador | `backend/src/controllers` | Recibe la petición, llama al servicio y responde |
+| Servicios | `backend/src/services` | Reglas del negocio y transacciones |
+| Rutas | `backend/src/routes` | Une cada dirección de `/api` con su controlador |
+
+## Interfaz
+
+| Elemento HTML | Archivo en `frontend/src/components` |
 |---|---|
-| `src/pages` | Una pantalla por módulo: panel, caja, inventario, taller, ventas, clientes |
-| `src/components` | Menú, tabla, formularios, ticket, gráficas, ilustraciones y piezas básicas (`ui.jsx`) |
-| `src/store/domain.js` | Reglas del negocio y validaciones, como funciones puras |
-| `src/store/cart.js`, `selectors.js`, `store.js` | Carrito, cálculos del panel y guardado en `localStorage` |
-| `src/data` | Catálogo de tipos y categorías, y datos de prueba |
-| `src/lib` | Formato de dinero y fechas, ticket en PDF y descarga de archivos |
+| `header` superior | `layout/Navbar.jsx` |
+| `aside` y `nav` | `layout/Sidebar.jsx` |
+| `footer` | `layout/Footer.jsx` |
+| `article` | `pos/ProductCard.jsx`, `workshop/RepairCard.jsx` |
+| `section` | `dashboard/` y `Card` en `common/ui.jsx` |
 
-## Cambios frecuentes
+`App.jsx` coloca el `main` y `pages/` tiene una pantalla por módulo.
 
-- **Colores:** variables al inicio de `src/index.css`.
-- **Categorías o tipos de producto:** `src/data/catalog.js`.
-- **Moneda:** `formatMoney` en `src/lib/format.js`.
-- **Texto del ticket y la garantía:** `ticketLines` en `src/lib/ticket.js`.
+## Fotos
+
+Son de Wikimedia Commons con licencia libre. El autor, la licencia y el enlace de cada una están en `backend/src/data/photos.js` y en "Créditos de las fotos", al pie de la página. Son de referencia: varias muestran un modelo parecido, no el exacto. Fueron recortadas y reducidas.
 
 ## Límites
 
-- Los datos viven en un solo navegador. Usa Ajustes > Guardar respaldo para copiarlos a otro equipo.
+- No hay usuarios ni contraseñas. Por eso solo abre en la computadora donde corre; no lo publiques en internet así.
 - El comprobante es interno. No sustituye a la factura electrónica (FEL).
-- No hay usuarios ni contraseñas.

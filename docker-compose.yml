@@ -1,0 +1,36 @@
+name: pos-instrumentos
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pos
+      POSTGRES_USER: pos
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copia .env.example como .env y escribe una clave}
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pos -d pos"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: pos
+      DB_USER: pos
+      DB_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ:-America/Guatemala}
+    ports:
+      # Solo esta computadora: el sistema aún no tiene usuarios ni contraseñas.
+      - "127.0.0.1:${APP_PORT:-5173}:3000"
+
+volumes:
+  datos:
