@@ -1,0 +1,115 @@
+@import 'tailwindcss';
+
+/* Colores del sistema. Cambia aquí la paleta y toda la app la sigue. */
+:root {
+  color-scheme: light;
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --sunk: #ebebe8;
+  --ink: #1c1d22;
+  --muted: #5c5e68;
+  --line: #dddcd8;
+  --side: #1f2128;
+  --brand: #4338ca;
+  --brand-hover: #372fb0;
+  --brand-ink: #3b32b8;
+  --brand-soft: #e6e6fb;
+  --hero: #2f2a7d;
+  --gold: #f0a81c;
+  --gold-soft: #fcebc7;
+  --ok: #17663a;
+  --ok-soft: #d8f0e0;
+  --warn: #7d4c00;
+  --warn-soft: #fde9b8;
+  --bad: #a3211f;
+  --bad-soft: #fbdedb;
+}
+
+/* Modo oscuro: sigue al sistema, o al atributo data-theme si existe. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { @apply theme-dark; }
+}
+:root[data-theme='dark'] { @apply theme-dark; }
+
+@utility theme-dark {
+  color-scheme: dark;
+  --bg: #15161a;
+  --surface: #1e2026;
+  --sunk: #2a2c34;
+  --ink: #f1f0ed;
+  --muted: #a9abb5;
+  --line: #353741;
+  --side: #0f1013;
+  --brand: #5b54dd;
+  --brand-hover: #6d66ea;
+  --brand-ink: #aeb0ff;
+  --brand-soft: #2c2b54;
+  --hero: #2a2668;
+  --gold: #e9a526;
+  --gold-soft: #453412;
+  --ok: #86dba6;
+  --ok-soft: #173a26;
+  --warn: #f5c967;
+  --warn-soft: #443310;
+  --bad: #ffa59e;
+  --bad-soft: #4d201e;
+}
+
+@theme inline {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-side: var(--side);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-hero: var(--hero);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  button:not(:disabled), select, summary, label:has(input[type='file']) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(15 16 19 / 0.55); }
+  /* Sin flechas en campos numéricos: estorban y cambian el valor al rodar. */
+  input[type='number'] { appearance: textfield; }
+  input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+
+/* Borde dentado del comprobante. */
+.ticket-paper {
+  --d: 6px;
+  color: #1c1d22;
+  background: #fff;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--d)) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / calc(2 * var(--d)) 51% repeat-x;
+}
+
+/* Al imprimir solo sale el comprobante, a 80 mm. */
+.print-root { display: none; }
+@media print {
+  @page { size: 80mm auto; margin: 3mm; }
+  html, body { height: auto; background: #fff; }
+  body > *:not(.print-root) { display: none !important; }
+  .print-root { display: block; font: 8.5pt/1.35 'Courier New', monospace; color: #000; white-space: pre; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+}
