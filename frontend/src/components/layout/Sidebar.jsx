@@ -1,18 +1,25 @@
 // Menú lateral: colapsable en computadora y tablet, cajón deslizable en móvil.
+// Un solo botón, al borde del menú, lo abre y lo cierra en todos los tamaños.
 
-import { X } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { PAGES } from './pages.js';
 
-export default function Sidebar({ page, collapsed, open, onClose, counts }) {
+export default function Sidebar({ page, collapsed, open, expanded, onToggle, onClose, counts }) {
+  const label = expanded ? 'Contraer menú' : 'Expandir menú';
   return (
-    <>
+    <div className="flex shrink-0 md:relative">
+      <button
+        type="button" onClick={onToggle} aria-label={label} title={label} aria-expanded={expanded} aria-controls="menu-lateral"
+        className="fixed left-3 top-3 z-[45] grid size-8 place-items-center rounded-full border border-line bg-surface text-ink shadow-md before:absolute before:-inset-1.5 hover:bg-sunk md:absolute md:-right-4 md:left-auto md:top-[max(50%,21rem)]"
+      >
+        <ChevronRight size={18} className={`transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
       {open && <div className="fixed inset-0 z-30 bg-black/55 md:hidden" onClick={onClose} />}
       <aside
-        aria-label="Menú lateral"
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 shrink-0 flex-col bg-side p-3 text-white transition-[width,translate,visibility] duration-200 md:static md:visible md:translate-x-0 ${
+        id="menu-lateral" aria-label="Menú lateral"
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 shrink-0 flex-col bg-side p-3 pt-16 text-white transition-[width,translate,visibility] duration-200 md:static md:visible md:pt-3 md:translate-x-0 ${
           open ? 'translate-x-0' : 'invisible -translate-x-full'} ${collapsed ? 'md:w-[76px]' : 'md:w-60'}`}
       >
-        <button type="button" onClick={onClose} aria-label="Cerrar menú" className="mb-2 ml-auto grid size-11 place-items-center rounded-lg text-white/75 hover:bg-white/10 md:hidden"><X size={20} aria-hidden="true" /></button>
         <nav aria-label="Principal" className="min-h-0 flex-1 overflow-y-auto">
           <ul className="space-y-1">
             {PAGES.map(({ id, label, icon: Icon }) => (
@@ -35,6 +42,6 @@ export default function Sidebar({ page, collapsed, open, onClose, counts }) {
           </ul>
         </nav>
       </aside>
-    </>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
-// Barra superior: marca de la tienda, menú y accesos rápidos.
+// Barra superior: marca de la tienda y accesos rápidos.
 
-import { Menu, PanelLeftClose, PanelLeftOpen, Settings, ShoppingCart } from 'lucide-react';
+import { Settings, ShoppingCart } from 'lucide-react';
 
 /** Marca: seis cuerdas de distinto grosor, como en una guitarra. */
 const Logo = () => (
@@ -12,14 +12,9 @@ const Logo = () => (
 
 const button = 'grid size-11 shrink-0 place-items-center rounded-lg text-white/80 hover:bg-white/10 hover:text-white';
 
-export default function Navbar({ shopName, page, collapsed, onToggleSidebar, onOpenMenu, onSettings }) {
-  const toggleLabel = collapsed ? 'Expandir menú' : 'Contraer menú';
+export default function Navbar({ shopName, page, onSettings }) {
   return (
-    <header className="flex min-h-14 items-center gap-2 bg-side px-3 text-white">
-      <button type="button" onClick={onOpenMenu} aria-label="Abrir menú" className={`${button} md:hidden`}><Menu size={20} aria-hidden="true" /></button>
-      <button type="button" onClick={onToggleSidebar} aria-label={toggleLabel} title={toggleLabel} aria-expanded={!collapsed} className={`${button} max-md:hidden`}>
-        {collapsed ? <PanelLeftOpen size={20} aria-hidden="true" /> : <PanelLeftClose size={20} aria-hidden="true" />}
-      </button>
+    <header className="flex min-h-14 items-center gap-2 bg-side pl-14 pr-3 text-white md:pl-5">
       <a href="#panel" className="flex min-w-0 items-center gap-3 rounded-lg pr-2"><Logo /><span className="truncate text-lg font-bold">{shopName}</span></a>
       <nav aria-label="Accesos rápidos" className="ml-auto flex items-center gap-1">
         {page !== 'venta' && (

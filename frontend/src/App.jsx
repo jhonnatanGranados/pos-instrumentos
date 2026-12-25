@@ -48,11 +48,24 @@ function useCollapsed() {
   return [collapsed, toggle];
 }
 
+/** true desde el ancho en que el menú deja de ser un cajón (md de Tailwind). */
+function useWide() {
+  const [query] = useState(() => window.matchMedia('(min-width: 48rem)'));
+  const [wide, setWide] = useState(query.matches);
+  useEffect(() => {
+    const onChange = () => setWide(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, [query]);
+  return wide;
+}
+
 export default function App() {
   const state = useStore();
   const page = usePage();
   const [collapsed, toggleCollapsed] = useCollapsed();
   const [menuOpen, setMenuOpen] = useState(false);
+  const wide = useWide();
   const [dialog, setDialog] = useState(null); // null | 'ajustes' | 'creditos'
   useEffect(startSync, []);
   const View = VIEWS[page];
@@ -75,11 +88,13 @@ export default function App() {
     <FeedbackProvider>
       <div className="flex h-full flex-col">
         <Navbar
-          shopName={state.shop.name} page={page} collapsed={collapsed} onToggleSidebar={toggleCollapsed}
-          onOpenMenu={() => setMenuOpen(true)} onSettings={() => setDialog('ajustes')}
+          shopName={state.shop.name} page={page} onSettings={() => setDialog('ajustes')}
         />
         <div className="flex min-h-0 flex-1">
-          <Sidebar page={page} collapsed={collapsed} open={menuOpen} onClose={() => setMenuOpen(false)} counts={counts} />
+          <Sidebar
+            page={page} collapsed={collapsed} open={menuOpen} expanded={wide ? !collapsed : menuOpen}
+            onToggle={wide ? toggleCollapsed : () => setMenuOpen(!menuOpen)} onClose={() => setMenuOpen(false)} counts={counts}
+          />
           <div key={page} className="flex min-w-0 flex-1 flex-col overflow-y-auto">
             {state.status === 'offline' && (
               <p role="alert" className="bg-warn-soft px-4 py-2 text-sm text-warn">Sin conexión con el servidor. Lo que ves puede no estar al día y no se podrá guardar.</p>
