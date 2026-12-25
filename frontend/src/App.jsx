@@ -97,7 +97,7 @@ export default function App() {
           />
           <div key={page} className="flex min-w-0 flex-1 flex-col overflow-y-auto">
             {state.status === 'offline' && (
-              <p role="alert" className="bg-warn-soft px-4 py-2 text-sm text-warn">Sin conexión con el servidor. Lo que ves puede no estar al día y no se podrá guardar.</p>
+              <p role="alert" className="bg-sunk px-4 py-2 text-sm text-warn">Sin conexión con el servidor. Lo que ves puede no estar al día y no se podrá guardar.</p>
             )}
             <main className={page === 'venta' ? 'min-h-0 flex-1' : 'shrink-0'}><View /></main>
             {/* En la caja se omite: el carrito usa todo el alto de la pantalla. */}

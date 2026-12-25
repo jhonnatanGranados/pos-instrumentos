@@ -36,7 +36,7 @@ export default function DataTable({ columns, rows, rowClass, empty }) {
             <tr className="border-b border-line text-left text-sm text-muted">
               {columns.map((c) => (
                 <th
-                  key={c.id} scope="col" className={`whitespace-nowrap px-2.5 font-medium first:pl-5 last:pr-2 ${c.align === 'right' ? 'text-right' : ''}`}
+                  key={c.id} scope="col" className={`whitespace-nowrap px-2.5 font-medium first:pl-0 last:pr-0 ${c.align === 'right' ? 'text-right' : ''}`}
                   aria-sort={sort?.id === c.id ? (sort.dir > 0 ? 'ascending' : 'descending') : undefined}
                 >
                   {c.sort ? (
@@ -51,9 +51,9 @@ export default function DataTable({ columns, rows, rowClass, empty }) {
           </thead>
           <tbody>
             {visible.map((r) => (
-              <tr key={r.id} className={`border-b border-line/70 last:border-0 hover:bg-sunk/50 ${rowClass?.(r) ?? ''}`}>
+              <tr key={r.id} className={`border-b border-line hover:bg-sunk/60 ${rowClass?.(r) ?? ''}`}>
                 {columns.map((c) => (
-                  <td key={c.id} className={`px-2.5 py-2.5 first:pl-5 last:pr-2 ${c.align === 'right' ? 'num whitespace-nowrap text-right' : ''}`}>
+                  <td key={c.id} className={`px-2.5 py-3 first:pl-0 last:pr-0 ${c.align === 'right' ? 'num whitespace-nowrap text-right' : ''}`}>
                     {c.render(r)}
                   </td>
                 ))}
@@ -65,7 +65,7 @@ export default function DataTable({ columns, rows, rowClass, empty }) {
 
       <ul className="divide-y divide-line lg:hidden">
         {visible.map((r) => (
-          <li key={r.id} className={`p-4 ${rowClass?.(r) ?? ''}`}>
+          <li key={r.id} className={`py-5 ${rowClass?.(r) ?? ''}`}>
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 flex-1 space-y-1">{lead.map((c) => <div key={c.id}>{c.render(r)}</div>)}</div>
               {actions && <div className="-mr-2 -mt-2 shrink-0">{actions.render(r)}</div>}

@@ -29,21 +29,21 @@ export default function Workshop() {
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] p-4 lg:p-6">
+    <div className="mx-auto max-w-[1440px] p-4 pt-6 lg:p-8">
       <PageHeader title="Taller" detail={`${pending.length} órdenes pendientes, ${formatMoney(pending.reduce((s, r) => s + r.cost, 0))} por cobrar`}>
         <Button icon={Plus} onClick={() => setEditing('nueva')}>Nueva orden</Button>
       </PageHeader>
-      <SearchBox value={query} onChange={setQuery} placeholder="Buscar por orden, cliente o instrumento" className="mb-4 max-w-xl" />
-      <div className="grid items-start gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <SearchBox value={query} onChange={setQuery} placeholder="Buscar por orden, cliente o instrumento" className="mb-8 max-w-xl" />
+      <div className="grid items-start gap-x-6 gap-y-8 md:grid-cols-2 xl:grid-cols-4">
         {REPAIR_STATUS.map((status, i) => {
           const list = found.filter((r) => r.status === status.id).sort((a, b) =>
             status.id === 'entregado' ? b.deliveredAt.localeCompare(a.deliveredAt) : a.dueDate.localeCompare(b.dueDate));
           const next = REPAIR_STATUS[i + 1];
           const shown = status.id === 'entregado' && !allDelivered ? list.slice(0, 5) : list;
           return (
-            <section key={status.id} aria-labelledby={`estado-${status.id}`} className="rounded-2xl bg-sunk p-3">
-              <h2 id={`estado-${status.id}`} className="mb-3 flex justify-between px-1 font-bold">{status.label}<span className="num text-muted">{list.length}</span></h2>
-              <ul className="space-y-2">
+            <section key={status.id} aria-labelledby={`estado-${status.id}`} className="min-w-0">
+              <h2 id={`estado-${status.id}`} className="mb-4 flex justify-between border-b border-ink pb-2.5 font-medium">{status.label}<span className="num text-muted">{list.length}</span></h2>
+              <ul className="space-y-3">
                 {shown.map((r) => (
                   <li key={r.id}>
                     <RepairCard

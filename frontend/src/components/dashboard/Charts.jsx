@@ -33,12 +33,12 @@ export function WeekChart({ data }) {
               key={d.key} type="button"
               aria-label={`${formatDate(d.date)}: ${formatMoney(d.total)} en ${d.count} ventas`}
               onMouseEnter={() => setActive(i)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(i)} onBlur={() => setActive(null)}
-              className="group relative flex h-full items-end justify-center rounded-md hover:bg-sunk/60"
+              className="group relative flex h-full items-end justify-center px-[12%]"
             >
-              <span className="relative w-6 rounded-t bg-brand transition-[height] group-hover:bg-brand-hover" style={{ height: `${(d.total / top) * 100}%` }}>
+              <span className={`relative w-full max-w-14 rounded-lg transition-colors ${i === 6 ? 'bg-accent' : 'bg-bar group-hover:bg-muted'}`} style={{ height: `${(d.total / top) * 100}%` }}>
                 {/* Solo se rotula el mejor día y hoy; el resto está en el detalle. */}
                 {d.total > 0 && (d === best || i === 6) && (
-                  <b className="num absolute -top-5 left-1/2 -translate-x-1/2 bg-surface px-1 text-[13px] leading-4 text-ink">{formatShort(d.total)}</b>
+                  <b className="num absolute -top-5 left-1/2 -translate-x-1/2 bg-bg px-1 text-[13px] leading-4 text-ink">{formatShort(d.total)}</b>
                 )}
               </span>
             </button>
@@ -46,7 +46,7 @@ export function WeekChart({ data }) {
         </div>
         {active !== null && (
           <div
-            className="pointer-events-none absolute top-0 z-10 whitespace-nowrap rounded-lg bg-[#1f2128] px-3 py-2 text-sm text-white shadow-lg"
+            className="pointer-events-none absolute top-0 z-10 whitespace-nowrap rounded-xl bg-brand px-3 py-2 text-sm text-on-brand"
             style={{ left: `${((active + 0.5) / 7) * 100}%`, translate: active < 2 ? '-20% 0' : active > 4 ? '-80% 0' : '-50% 0' }}
           >
             <b className="block">{formatMoney(data[active].total)}</b>
@@ -55,10 +55,10 @@ export function WeekChart({ data }) {
         )}
       </div>
       <div className="ml-11 grid grid-cols-7 pt-2 text-center text-[13px] text-muted">
-        {data.map((d, i) => <span key={d.key} className={i === 6 ? 'font-bold text-ink' : ''}>{i === 6 ? 'Hoy' : `${weekday(d.date)} ${d.date.getDate()}`}</span>)}
+        {data.map((d, i) => <span key={d.key} className={i === 6 ? 'font-semibold text-ink' : ''}>{i === 6 ? 'Hoy' : `${weekday(d.date)} ${d.date.getDate()}`}</span>)}
       </div>
       <details className="mt-3 text-sm">
-        <summary className="w-fit py-1 font-medium text-brand-ink">Ver como tabla</summary>
+        <summary className="w-fit py-1 font-medium text-accent">Ver como tabla</summary>
         <table className="num mt-1 w-full max-w-sm">
           <thead><tr className="text-left text-muted"><th className="font-medium">Día</th><th className="text-right font-medium">Ventas</th><th className="text-right font-medium">Total</th></tr></thead>
           <tbody>{data.map((d) => <tr key={d.key}><td className="py-0.5">{formatDate(d.date)}</td><td className="text-right">{d.count}</td><td className="text-right">{formatMoney(d.total)}</td></tr>)}</tbody>
@@ -71,13 +71,13 @@ export function WeekChart({ data }) {
 export function CategoryBars({ data }) {
   const max = Math.max(...data.map((d) => d.total), 1);
   return (
-    <ul className="space-y-3.5">
+    <ul className="space-y-5">
       {data.map((d) => (
         <li key={d.id} title={`${d.label}: ${formatMoney(d.total)}, ${d.units} unidades`}>
           <div className="mb-1 flex justify-between gap-3 text-[15px]">
-            <span>{d.label}</span><span className="num font-semibold">{formatMoney(d.total)}</span>
+            <span>{d.label}</span><span className="num font-medium">{formatMoney(d.total)}</span>
           </div>
-          <div className="h-2 rounded-r bg-brand-soft"><div className="h-2 rounded-r bg-brand" style={{ width: `${(d.total / max) * 100}%` }} /></div>
+          <div className="h-1 rounded-full bg-sunk"><div className="h-1 rounded-full bg-ink" style={{ width: `${(d.total / max) * 100}%` }} /></div>
         </li>
       ))}
     </ul>

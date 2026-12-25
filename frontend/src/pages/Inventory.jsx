@@ -35,8 +35,8 @@ export default function Inventory() {
       id: 'producto', label: 'Producto', lead: true, sort: productName,
       render: (p) => (
         <div className="flex items-center gap-3">
-          <ProductPhoto product={p} className="h-12 w-16 rounded-lg" />
-          <div className="min-w-0"><p className="text-sm text-muted">{p.brand}</p><p className="font-semibold leading-snug">{p.model}</p></div>
+          <ProductPhoto product={p} className="size-14 rounded-xl" />
+          <div className="min-w-0"><p className="text-sm text-muted">{p.brand}</p><p className="font-medium leading-snug">{p.model}</p></div>
         </div>
       ),
     },
@@ -46,7 +46,7 @@ export default function Inventory() {
       id: 'serie', label: 'Número de serie',
       render: (p) => !p.serials.length ? <span className="text-muted">No aplica</span> : (
         <details className="text-sm">
-          <summary className="list-none whitespace-nowrap">{p.serials[0]}{p.serials.length > 1 && <span className="ml-1 font-semibold text-brand-ink">+{p.serials.length - 1}</span>}</summary>
+          <summary className="list-none whitespace-nowrap">{p.serials[0]}{p.serials.length > 1 && <span className="ml-1 font-medium text-accent">+{p.serials.length - 1}</span>}</summary>
           {p.serials.slice(1).map((s) => <div key={s} className="whitespace-nowrap">{s}</div>)}
         </details>
       ),
@@ -67,11 +67,11 @@ export default function Inventory() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1440px] p-4 lg:p-6">
+    <div className="mx-auto max-w-[1440px] p-4 pt-6 lg:p-8">
       <PageHeader title="Inventario" detail={`${products.length} productos, ${formatMoney(value)} invertidos a precio de costo`}>
         <Button icon={Plus} onClick={() => setEditing('nuevo')}>Nuevo producto</Button>
       </PageHeader>
-      <div className="mb-3 grid grid-cols-2 gap-2 md:grid-cols-[1fr_220px_190px]">
+      <div className="mb-5 grid grid-cols-2 gap-2 md:grid-cols-[1fr_220px_190px]">
         <SearchBox value={query} onChange={setQuery} placeholder="Buscar por nombre, SKU o serie" className="max-md:col-span-2" />
         <Select label="Categoría" value={category} onChange={(e) => setCategory(e.target.value)}>
           <option value="">Todas las categorías</option>{CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
@@ -80,7 +80,7 @@ export default function Inventory() {
           <option value="">Toda existencia</option><option value="disponible">Disponible</option><option value="bajo">Stock bajo</option><option value="agotado">Agotado</option><option value="alerta">Por reabastecer</option>
         </Select>
       </div>
-      <Card className="overflow-hidden">
+      <Card>
         <DataTable columns={columns} rows={rows} empty={<Empty icon={PackageSearch} title={products.length ? 'Sin resultados' : 'Aún no hay productos'}>{products.length ? 'Cambia la búsqueda o los filtros.' : 'Registra el primero para empezar a vender.'}</Empty>} />
       </Card>
       {editing && <ProductForm product={editing === 'nuevo' ? null : editing} onClose={() => setEditing(null)} />}

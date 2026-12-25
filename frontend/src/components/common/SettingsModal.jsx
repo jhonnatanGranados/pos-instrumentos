@@ -76,17 +76,17 @@ export default function SettingsModal({ onClose }) {
         <Field label="Dirección" {...bind('address')} />
         <Field label="Teléfono" type="tel" hint="Estos datos salen en el encabezado del ticket." {...bind('phone')} />
       </div>
-      <h3 className="mb-1 mt-7 font-bold">Respaldo</h3>
+      <h3 className="mb-1 mt-7 font-semibold">Respaldo</h3>
       <p className="mb-3 text-[15px] text-muted">La información está en la base de datos. Guarda una copia aparte con frecuencia.</p>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" icon={Download} onClick={backup}>Guardar respaldo</Button>
-        <label className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-4 text-[15px] font-semibold focus-within:outline-2 focus-within:outline-brand-ink hover:bg-sunk">
+        <label className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-[15px] font-medium focus-within:outline-2 focus-within:outline-ink hover:border-ink">
           <Upload size={18} aria-hidden="true" /> Restaurar
           <input type="file" accept="application/json,.json" onChange={restoreFile} className="sr-only" />
         </label>
         {old && <Button variant="outline" onClick={() => restore(old)}>Traer los datos de la versión anterior</Button>}
       </div>
-      <h3 className="mb-3 mt-7 font-bold">Reiniciar datos</h3>
+      <h3 className="mb-3 mt-7 font-semibold">Reiniciar datos</h3>
       <div className="flex flex-wrap gap-2">
         <Button variant="danger" onClick={() => reset(true)}>Empezar con la tienda vacía</Button>
         <Button variant="outline" onClick={() => reset(false)}>Cargar datos de ejemplo</Button>

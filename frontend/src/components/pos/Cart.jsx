@@ -41,8 +41,8 @@ export default function Cart({ onClose, onSold }) {
 
   return (
     <section aria-labelledby="venta-actual" className="flex h-full flex-col">
-      <header className="flex items-center justify-between py-2 pl-5 pr-3">
-        <h2 id="venta-actual" className="text-lg font-bold">Venta actual</h2>
+      <header className="flex items-center justify-between pb-2 pl-6 pr-4 pt-4">
+        <h2 id="venta-actual" className="text-xl font-medium tracking-tight">Venta actual</h2>
         <div className="flex min-h-11 items-center">
           {lines.length > 0 && <Button variant="ghost" className="px-3 text-sm" onClick={clearCart}>Vaciar</Button>}
           <IconButton icon={X} label="Volver al catálogo" onClick={onClose} className="md:hidden" />
@@ -53,7 +53,7 @@ export default function Cart({ onClose, onSold }) {
         <Empty icon={ShoppingCart} title="El carrito está vacío">Toca un producto o escanea su código para agregarlo.</Empty>
       ) : (
         <>
-          <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4">
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-4">
             <ul className="divide-y divide-line">{lines.map((l) => <CartLine key={l.product.id} line={l} />)}</ul>
             {errors.items && <p className="mb-3 text-sm text-bad">{errors.items}</p>}
 
@@ -91,7 +91,7 @@ export default function Cart({ onClose, onSold }) {
                   />
                   <div className="mt-2 flex flex-wrap gap-2">
                     {total > 0 && !errors.discount && cashOptions(total).map((v, i) => (
-                      <button key={v} type="button" onClick={() => updateCart({ received: String(v) })} className="num min-h-10 rounded-lg bg-sunk px-3 text-sm font-semibold hover:bg-line">
+                      <button key={v} type="button" onClick={() => updateCart({ received: String(v) })} className="num min-h-10 rounded-full border border-line px-4 text-sm font-medium hover:border-ink">
                         {i === 0 ? 'Exacto' : `Q ${v.toLocaleString('en-US')}`}
                       </button>
                     ))}
@@ -103,16 +103,16 @@ export default function Cart({ onClose, onSold }) {
             </div>
           </div>
 
-          <footer className="border-t border-line px-5 py-4">
+          <footer className="border-t border-line px-6 py-5">
             <dl className="num space-y-1 text-[15px]">
               <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{formatMoney(subtotal)}</dd></div>
               {discount > 0 && !errors.discount && <div className="flex justify-between"><dt className="text-muted">Descuento</dt><dd>{formatMoney(-discount)}</dd></div>}
               {cart.payment === 'efectivo' && received > 0 && !errors.received && !errors.discount && (
-                <div className="flex justify-between font-semibold text-ok"><dt>Vuelto</dt><dd>{formatMoney(round2(received - total))}</dd></div>
+                <div className="flex justify-between font-medium text-ok"><dt>Vuelto</dt><dd>{formatMoney(round2(received - total))}</dd></div>
               )}
-              <div className="flex items-baseline justify-between"><dt className="font-semibold">Total</dt><dd className="text-[28px] font-bold leading-tight">{errors.discount ? '—' : formatMoney(total)}</dd></div>
+              <div className="flex items-baseline justify-between"><dt className="font-medium">Total</dt><dd className="text-[32px] font-medium leading-tight tracking-[-0.03em]">{errors.discount ? '—' : formatMoney(total)}</dd></div>
             </dl>
-            <Button variant="gold" className="mt-3 min-h-13 w-full !text-lg" onClick={pay} disabled={paying}>{paying ? 'Cobrando…' : 'Cobrar'}</Button>
+            <Button variant="accent" className="mt-3 min-h-13 w-full !text-lg" onClick={pay} disabled={paying}>{paying ? 'Cobrando…' : 'Cobrar'}</Button>
           </footer>
         </>
       )}

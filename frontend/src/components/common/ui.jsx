@@ -1,14 +1,14 @@
 // Piezas básicas de la interfaz, compartidas por todas las pantallas.
 
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
-import { AlertTriangle, CheckCircle2, CircleAlert, CircleX, Search, X } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Search, X } from 'lucide-react';
 
 const cx = (...c) => c.filter(Boolean).join(' ');
 
 const BUTTON = {
-  primary: 'bg-brand text-white hover:bg-brand-hover',
-  gold: 'bg-gold text-[#1c1d22] hover:brightness-95',
-  outline: 'border border-line bg-surface text-ink hover:bg-sunk',
+  primary: 'bg-brand text-on-brand hover:bg-brand-hover',
+  accent: 'bg-accent text-on-accent hover:bg-accent-hover',
+  outline: 'border border-line text-ink hover:border-ink',
   ghost: 'text-ink hover:bg-sunk',
   danger: 'bg-bad-soft text-bad hover:brightness-95',
 };
@@ -18,7 +18,7 @@ export function Button({ variant = 'primary', icon: Icon, className, children, .
     <button
       type="button"
       className={cx(
-        'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45',
+        'inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45',
         BUTTON[variant], className,
       )}
       {...props}
@@ -33,7 +33,7 @@ export function IconButton({ icon: Icon, label, className, ...props }) {
   return (
     <button
       type="button" aria-label={label} title={label}
-      className={cx('inline-grid size-11 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-sunk hover:text-ink disabled:opacity-35', className)}
+      className={cx('inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-sunk hover:text-ink disabled:opacity-35', className)}
       {...props}
     >
       <Icon size={19} aria-hidden="true" />
@@ -42,7 +42,7 @@ export function IconButton({ icon: Icon, label, className, ...props }) {
 }
 
 const CONTROL =
-  'w-full rounded-lg border bg-surface px-3 text-base text-ink placeholder:text-muted/70 focus:outline-2 focus:outline-offset-0 focus:outline-brand-ink';
+  'w-full rounded-xl border bg-surface px-3 text-base text-ink placeholder:text-muted/70 focus:outline-2 focus:outline-offset-0 focus:outline-ink';
 
 /**
  * Campo de formulario con etiqueta, ayuda y error enlazados para lectores de
@@ -93,12 +93,12 @@ export function Select({ label, className, children, ...props }) {
 /** Grupo de opciones donde solo una está activa (método de pago, vistas...). */
 export function Segmented({ label, options, value, onChange, className }) {
   return (
-    <div role="group" aria-label={label} className={cx('flex rounded-lg bg-sunk p-1', className)}>
+    <div role="group" aria-label={label} className={cx('flex rounded-xl bg-sunk p-1', className)}>
       {options.map((o) => (
         <button
           key={o.id} type="button" aria-pressed={value === o.id} onClick={() => onChange(o.id)}
           className={cx(
-            'min-h-10 flex-1 rounded-md px-2 text-sm font-semibold transition-colors',
+            'min-h-10 flex-1 rounded-md px-2 text-sm font-medium transition-colors',
             value === o.id ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink',
           )}
         >
@@ -110,18 +110,18 @@ export function Segmented({ label, options, value, onChange, className }) {
 }
 
 const TONES = {
-  ok: ['bg-ok-soft text-ok', CheckCircle2],
-  warn: ['bg-warn-soft text-warn', CircleAlert],
-  bad: ['bg-bad-soft text-bad', CircleX],
-  brand: ['bg-brand-soft text-brand-ink', null],
-  neutral: ['bg-sunk text-muted', null],
+  ok: 'text-ok',
+  warn: 'text-warn',
+  bad: 'text-bad',
+  brand: 'text-accent',
+  neutral: 'text-muted',
 };
 
+/** Estado: un punto de color y su nombre, sin recuadro. */
 export function Badge({ tone = 'neutral', children }) {
-  const [style, Icon] = TONES[tone];
   return (
-    <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13px] font-semibold', style)}>
-      {Icon && <Icon size={14} aria-hidden="true" />}
+    <span className={cx('inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium', TONES[tone])}>
+      <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
       {children}
     </span>
   );
@@ -153,18 +153,18 @@ export function Modal({ title, onClose, children, footer, size = 'max-w-lg', onS
     <dialog
       ref={ref} aria-labelledby={titleId}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
-      className={cx('m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] overflow-hidden rounded-2xl bg-surface text-ink shadow-2xl', size)}
+      className={cx('m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] overflow-hidden rounded-3xl bg-surface text-ink shadow-2xl', size)}
     >
       <Body
         className="flex max-h-[92dvh] flex-col" noValidate={onSubmit ? true : undefined}
         onSubmit={onSubmit && submit}
       >
-        <header className="flex items-center justify-between gap-3 py-3 pl-5 pr-3">
-          <h2 id={titleId} className="text-xl font-bold">{title}</h2>
+        <header className="flex items-center justify-between gap-3 pb-3 pl-6 pr-4 pt-4">
+          <h2 id={titleId} className="text-xl font-medium tracking-tight">{title}</h2>
           <IconButton icon={X} label="Cerrar" onClick={onClose} />
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">{children}</div>
-        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-3">{footer}</footer>}
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-6">{children}</div>
+        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-line px-6 py-4">{footer}</footer>}
       </Body>
     </dialog>
   );
@@ -173,8 +173,8 @@ export function Modal({ title, onClose, children, footer, size = 'max-w-lg', onS
 export function Empty({ icon: Icon, title, children }) {
   return (
     <div className="grid place-items-center gap-2 px-6 py-12 text-center">
-      {Icon && <Icon size={32} className="text-muted" aria-hidden="true" />}
-      <p className="font-semibold">{title}</p>
+      {Icon && <Icon size={28} strokeWidth={1.5} className="text-muted" aria-hidden="true" />}
+      <p className="font-medium">{title}</p>
       {children && <div className="max-w-sm text-[15px] text-muted">{children}</div>}
     </div>
   );
@@ -182,9 +182,9 @@ export function Empty({ icon: Icon, title, children }) {
 
 export function PageHeader({ title, detail, children }) {
   return (
-    <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <header className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div>
-        <h1 className="text-[28px] font-bold leading-tight tracking-tight">{title}</h1>
+        <h1 className="text-[34px] font-medium leading-tight tracking-[-0.03em]">{title}</h1>
         {detail && <p className="mt-0.5 text-[15px] text-muted">{detail}</p>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
@@ -193,7 +193,7 @@ export function PageHeader({ title, detail, children }) {
 }
 
 export const Card = ({ className, ...props }) => (
-  <section className={cx('rounded-2xl bg-surface', className)} {...props} />
+  <section className={cx('border-t border-line', className)} {...props} />
 );
 
 /* ---------- Avisos y confirmaciones ---------- */
@@ -236,10 +236,10 @@ export function FeedbackProvider({ children }) {
       )}
       <div role="status">
         {toast && (
-          <p key={toast.at} ref={toastRef} popover="manual" className="pointer-events-none fixed inset-x-0 bottom-auto top-4 z-50 m-0 mx-auto w-fit max-w-[calc(100%-2rem)] items-center gap-2 [&:popover-open]:flex rounded-xl bg-[#1f2128] px-4 py-3 text-[15px] font-medium text-white shadow-xl ring-1 ring-white/15">
+          <p key={toast.at} ref={toastRef} popover="manual" className="pointer-events-none fixed inset-x-0 bottom-auto top-4 z-50 m-0 mx-auto w-fit max-w-[calc(100%-2rem)] items-center gap-2 [&:popover-open]:flex rounded-full bg-brand px-5 py-3 text-[15px] font-medium text-on-brand shadow-xl">
             {toast.tone === 'ok'
-              ? <CheckCircle2 size={19} className="shrink-0 text-[#86dba6]" aria-hidden="true" />
-              : <AlertTriangle size={19} className="shrink-0 text-[#f0a81c]" aria-hidden="true" />}
+              ? <CheckCircle2 size={19} className="shrink-0" aria-hidden="true" />
+              : <AlertTriangle size={19} className="shrink-0" aria-hidden="true" />}
             {toast.text}
           </p>
         )}
