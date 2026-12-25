@@ -45,12 +45,12 @@ export default function TicketModal({ saleId, justSold, onClose }) {
         </>}
       >
         {justSold && sale.payment === 'efectivo' && (
-          <div className="mb-4 flex items-baseline justify-between rounded-2xl bg-surf px-5 py-4 text-surf-ink">
-            <span className="font-medium">Vuelto</span>
-            <span className="text-3xl font-semibold">{formatMoney(sale.change)}</span>
+          <div className="mb-4 flex items-baseline justify-between rounded-2xl bg-navy px-5 py-4 text-white">
+            <span className="font-semibold">Vuelto</span>
+            <span className="text-3xl font-bold">{formatMoney(sale.change)}</span>
           </div>
         )}
-        <div className="rounded-2xl bg-photo px-2 py-5">
+        <div className="rounded-2xl bg-sunk px-2 py-5">
           <pre className="ticket-paper mx-auto w-fit px-4 py-6 font-mono text-[11px] leading-[1.45] sm:text-xs">{text}</pre>
         </div>
       </Modal>

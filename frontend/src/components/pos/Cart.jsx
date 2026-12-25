@@ -42,7 +42,7 @@ export default function Cart({ onClose, onSold }) {
   return (
     <section aria-labelledby="venta-actual" className="flex h-full flex-col">
       <header className="flex items-center justify-between pb-2 pl-6 pr-4 pt-4">
-        <h2 id="venta-actual" className="text-xl font-medium tracking-tight">Venta actual</h2>
+        <h2 id="venta-actual" className="text-2xl font-extrabold tracking-tight">Venta actual</h2>
         <div className="flex min-h-11 items-center">
           {lines.length > 0 && <Button variant="ghost" className="px-3 text-sm" onClick={clearCart}>Vaciar</Button>}
           <IconButton icon={X} label="Volver al catálogo" onClick={onClose} className="md:hidden" />
@@ -79,7 +79,7 @@ export default function Cart({ onClose, onSold }) {
               </div>
 
               <div>
-                <p className="mb-1 text-sm font-medium">Método de pago</p>
+                <p className="mb-1 text-sm font-semibold">Método de pago</p>
                 <Segmented label="Método de pago" options={PAYMENT_METHODS} value={cart.payment} onChange={(v) => updateCart({ payment: v })} />
               </div>
 
@@ -91,7 +91,7 @@ export default function Cart({ onClose, onSold }) {
                   />
                   <div className="mt-2 flex flex-wrap gap-2">
                     {total > 0 && !errors.discount && cashOptions(total).map((v, i) => (
-                      <button key={v} type="button" onClick={() => updateCart({ received: String(v) })} className="num min-h-10 rounded-full border border-line px-4 text-sm font-medium hover:border-ink">
+                      <button key={v} type="button" onClick={() => updateCart({ received: String(v) })} className="num min-h-10 rounded-full border border-line px-4 text-sm font-bold hover:border-accent hover:text-accent">
                         {i === 0 ? 'Exacto' : `Q ${v.toLocaleString('en-US')}`}
                       </button>
                     ))}
@@ -108,9 +108,9 @@ export default function Cart({ onClose, onSold }) {
               <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{formatMoney(subtotal)}</dd></div>
               {discount > 0 && !errors.discount && <div className="flex justify-between"><dt className="text-muted">Descuento</dt><dd>{formatMoney(-discount)}</dd></div>}
               {cart.payment === 'efectivo' && received > 0 && !errors.received && !errors.discount && (
-                <div className="flex justify-between font-medium text-ok"><dt>Vuelto</dt><dd>{formatMoney(round2(received - total))}</dd></div>
+                <div className="flex justify-between font-semibold text-ok"><dt>Vuelto</dt><dd>{formatMoney(round2(received - total))}</dd></div>
               )}
-              <div className="flex items-baseline justify-between"><dt className="font-medium">Total</dt><dd className="text-[32px] font-medium leading-tight tracking-[-0.03em]">{errors.discount ? '—' : formatMoney(total)}</dd></div>
+              <div className="flex items-baseline justify-between"><dt className="font-semibold">Total</dt><dd className="text-[34px] font-extrabold leading-tight tracking-[-0.03em]">{errors.discount ? '—' : formatMoney(total)}</dd></div>
             </dl>
             <Button variant="accent" className="mt-3 min-h-13 w-full !text-lg" onClick={pay} disabled={paying}>{paying ? 'Cobrando…' : 'Cobrar'}</Button>
           </footer>

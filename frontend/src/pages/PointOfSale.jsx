@@ -46,31 +46,31 @@ export default function PointOfSale() {
   return (
     <div className="flex h-full">
       <section aria-label="Catálogo" className="flex min-w-0 flex-1 flex-col">
-        <header className="space-y-2 px-4 pt-4 lg:px-8 lg:pt-6">
+        <header className="space-y-3 px-4 pt-4 md:px-6 lg:px-8 lg:pt-6">
           <h1 className="sr-only">Punto de venta</h1>
           <SearchBox value={query} onChange={setQuery} onKeyDown={onEnter} placeholder="Buscar por nombre, marca, SKU o serie" />
           <CategoryFilter value={category} onChange={setCategory} />
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-5 lg:px-8">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-3 md:px-6 lg:px-8">
           {products.length ? (
-            <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-4 gap-y-7 lg:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] lg:gap-x-5 lg:gap-y-9">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3 lg:grid-cols-[repeat(auto-fill,minmax(200px,1fr))] lg:gap-4">
               {products.map((p) => <li key={p.id} className="flex"><ProductCard product={p} inCart={inCart(p.id)} onAdd={() => updateCart((c) => addItem(c, p))} /></li>)}
             </ul>
           ) : (
             <Empty icon={PackageSearch} title="Sin resultados">
-              {state.products.length ? 'Prueba con otra palabra o cambia de categoría.' : <a href="#inventario" className="font-medium text-accent underline">Registra tu primer producto</a>}
+              {state.products.length ? 'Prueba con otra palabra o cambia de categoría.' : <a href="#inventario" className="font-semibold text-accent underline">Registra tu primer producto</a>}
             </Empty>
           )}
         </div>
         {units > 0 && (
-          <div className="border-t border-line bg-bg p-3 md:hidden">
+          <div className="border-t border-line bg-surface p-3 md:hidden">
             <Button variant="accent" icon={ShoppingCart} className="w-full justify-between" onClick={() => setCartOpen(true)}>
               <span className="flex-1 text-left">Ver venta ({units})</span>{formatMoney(total)}
             </Button>
           </div>
         )}
       </section>
-      <aside aria-label="Carrito" className={`border-line bg-bg md:border-l max-md:fixed max-md:inset-0 max-md:z-20 md:w-[336px] md:shrink-0 xl:w-[384px] ${cartOpen ? '' : 'max-md:hidden'}`}>
+      <aside aria-label="Carrito" className={`border-line bg-surface md:border-l max-md:fixed max-md:inset-0 max-md:z-20 md:w-[336px] md:shrink-0 xl:w-[384px] ${cartOpen ? '' : 'max-md:hidden'}`}>
         <Cart onClose={() => setCartOpen(false)} onSold={(id) => { setSoldId(id); setCartOpen(false); }} />
       </aside>
       {soldId && <TicketModal saleId={soldId} justSold onClose={() => setSoldId(null)} />}

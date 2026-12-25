@@ -36,7 +36,7 @@ export default function Inventory() {
       render: (p) => (
         <div className="flex items-center gap-3">
           <ProductPhoto product={p} className="size-14 rounded-xl" />
-          <div className="min-w-0"><p className="text-sm text-muted">{p.brand}</p><p className="font-medium leading-snug">{p.model}</p></div>
+          <div className="min-w-0"><p className="text-sm text-muted">{p.brand}</p><p className="font-semibold leading-snug">{p.model}</p></div>
         </div>
       ),
     },
@@ -46,7 +46,7 @@ export default function Inventory() {
       id: 'serie', label: 'Número de serie',
       render: (p) => !p.serials.length ? <span className="text-muted">No aplica</span> : (
         <details className="text-sm">
-          <summary className="list-none whitespace-nowrap">{p.serials[0]}{p.serials.length > 1 && <span className="ml-1 font-medium text-accent">+{p.serials.length - 1}</span>}</summary>
+          <summary className="list-none whitespace-nowrap">{p.serials[0]}{p.serials.length > 1 && <span className="ml-1 font-semibold text-accent">+{p.serials.length - 1}</span>}</summary>
           {p.serials.slice(1).map((s) => <div key={s} className="whitespace-nowrap">{s}</div>)}
         </details>
       ),
@@ -67,7 +67,7 @@ export default function Inventory() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1440px] p-4 pt-6 lg:p-8">
+    <div className="mx-auto max-w-[1440px] p-4 pt-6 md:p-6 lg:p-8">
       <PageHeader title="Inventario" detail={`${products.length} productos, ${formatMoney(value)} invertidos a precio de costo`}>
         <Button icon={Plus} onClick={() => setEditing('nuevo')}>Nuevo producto</Button>
       </PageHeader>

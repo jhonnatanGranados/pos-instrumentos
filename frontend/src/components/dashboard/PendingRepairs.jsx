@@ -9,9 +9,9 @@ export default function PendingRepairs({ repairs, customerName, today }) {
     <ul className="divide-y divide-line">
       {repairs.slice(0, 5).map((r) => (
         <li key={r.id} className="py-2.5 first:pt-0 last:pb-0">
-          <div className="flex items-center justify-between gap-2"><b className="truncate font-medium">{r.instrument}</b><RepairBadge status={r.status} /></div>
+          <div className="flex items-center justify-between gap-2"><b className="truncate font-semibold">{r.instrument}</b><RepairBadge status={r.status} /></div>
           <p className="text-sm text-muted">{customerName(r.customerId)}. {r.dueDate < today
-            ? <span className="font-medium text-bad">Atrasada desde el {formatDate(r.dueDate)}</span>
+            ? <span className="font-semibold text-bad">Atrasada desde el {formatDate(r.dueDate)}</span>
             : r.dueDate === today ? 'Se entrega hoy' : `Entrega ${formatDate(r.dueDate)}`}</p>
         </li>
       ))}

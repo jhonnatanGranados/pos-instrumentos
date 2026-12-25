@@ -24,7 +24,7 @@ export default function SalesHistory() {
   const valid = rows.filter((s) => !s.voided);
 
   const columns = [
-    { id: 'ticket', label: 'Ticket', lead: true, sort: (s) => s.id, render: (s) => <span className="flex items-center gap-2 whitespace-nowrap font-medium">{s.id}{s.voided && <Badge tone="bad">Anulada</Badge>}</span> },
+    { id: 'ticket', label: 'Ticket', lead: true, sort: (s) => s.id, render: (s) => <span className="flex items-center gap-2 whitespace-nowrap font-semibold">{s.id}{s.voided && <Badge tone="bad">Anulada</Badge>}</span> },
     { id: 'fecha', label: 'Fecha', sort: (s) => s.date, render: (s) => <span className="whitespace-nowrap">{formatDate(s.date)}, {formatTime(s.date)}</span> },
     { id: 'cliente', label: 'Cliente', sort: (s) => s.customerName, render: (s) => s.customerName },
     { id: 'productos', label: 'Productos', lead: true, render: (s) => <ul>{s.items.map((i) => <li key={i.productId}>{i.qty} × {i.name}</li>)}</ul> },
@@ -32,7 +32,7 @@ export default function SalesHistory() {
     {
       id: 'garantia', label: 'Garantía',
       render: (s) => s.voided || !s.warranties.length ? <span className="text-muted">{s.warranties.length ? 'Sin efecto' : 'No aplica'}</span> : (
-        <ul>{s.warranties.map((w) => <li key={w.id}><span className="whitespace-nowrap font-medium">{w.id}</span> <span className="whitespace-nowrap text-sm text-muted">{w.expires >= today ? 'vence' : 'venció'} {formatDate(w.expires)}</span></li>)}</ul>
+        <ul>{s.warranties.map((w) => <li key={w.id}><span className="whitespace-nowrap font-semibold">{w.id}</span> <span className="whitespace-nowrap text-sm text-muted">{w.expires >= today ? 'vence' : 'venció'} {formatDate(w.expires)}</span></li>)}</ul>
       ),
     },
     { id: 'total', label: 'Total', align: 'right', sort: (s) => s.total, render: (s) => <b className={s.voided ? 'line-through' : ''}>{formatMoney(s.total)}</b> },
@@ -40,8 +40,8 @@ export default function SalesHistory() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1440px] p-4 pt-6 lg:p-8">
-      <PageHeader title="Historial de ventas" detail={`${valid.length} ventas por ${formatMoney(valid.reduce((t, s) => t + s.total, 0))}`} />
+    <div className="mx-auto max-w-[1440px] p-4 pt-6 md:p-6 lg:p-8">
+      <PageHeader title="Historial de ventas" detail={`${valid.length} ${valid.length === 1 ? 'venta' : 'ventas'} por ${formatMoney(valid.reduce((t, s) => t + s.total, 0))}`} />
       <div className="mb-5 grid grid-cols-2 gap-2 md:grid-cols-[1fr_190px_190px]">
         <SearchBox value={query} onChange={setQuery} placeholder="Buscar ticket, cliente, producto, serie o garantía" className="max-md:col-span-2" />
         <Select label="Período" value={period} onChange={(e) => setPeriod(e.target.value)}>{PERIODS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>

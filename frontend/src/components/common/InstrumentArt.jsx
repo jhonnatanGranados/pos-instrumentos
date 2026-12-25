@@ -8,8 +8,8 @@ const BLACK = '#24262e';
 const STEEL = '#c9ccd6';
 const GOLD = '#eeb33b';
 const GOLD_DARK = '#b97d13';
-const GREEN = '#0b6a50';
-const GREEN_DARK = '#074735';
+const BLUE = '#2b7be8';
+const BLUE_DARK = '#174a99';
 const CREAM = '#f7f1e3';
 
 const Strings = ({ x = [57, 59, 61, 63], y1, y2 }) =>
@@ -45,7 +45,7 @@ const Acoustic = () => (
 
 /** Acabados para que dos guitarras del catálogo no se vean iguales. */
 const FINISHES = [
-  [GREEN, GREEN_DARK], ['#d98a1f', '#9a5a0e'], ['#b5302b', '#7d1c19'], ['#2f8f86', '#1d625c'], ['#343743', '#1f2128'],
+  [BLUE, BLUE_DARK], ['#d98a1f', '#9a5a0e'], ['#b5302b', '#7d1c19'], ['#2f8f86', '#1d625c'], ['#343743', '#1f2128'],
 ];
 const finishFor = (seed) => FINISHES[[...String(seed)].reduce((s, c) => s + c.charCodeAt(0), 0) % FINISHES.length];
 
@@ -212,7 +212,7 @@ const ART = {
   ),
   strings: (
     <g>
-      <rect x="22" y="18" width="76" height="84" rx="3" fill={GOLD} /><rect x="22" y="18" width="76" height="20" rx="3" fill={GREEN} />
+      <rect x="22" y="18" width="76" height="84" rx="3" fill={GOLD} /><rect x="22" y="18" width="76" height="20" rx="3" fill={BLUE} />
       <path d="M30 28h34" stroke="#fff" strokeWidth="4" />
       {[23, 20, 17, 14].map((r, i) => <circle key={r} cx="60" cy="70" r={r} fill="none" stroke={i % 2 ? GOLD_DARK : BLACK} strokeWidth="1.300" />)}
       <path d="M81 60c8-4 9-10 7-16" stroke={BLACK} strokeWidth="1.300" fill="none" />
@@ -229,10 +229,10 @@ const ART = {
       <circle cx="60" cy="62" r="33" stroke={BLACK} strokeWidth="5" /><circle cx="62" cy="60" r="26" stroke="#454854" strokeWidth="5" />
       <path d="M33 82L20 98M88 82l13 16" stroke={BLACK} strokeWidth="5" />
       <path d="M23 94l-9 11M98 94l9 11" stroke={GOLD} strokeWidth="9" strokeLinecap="butt" /><path d="M14 105l-6 8M107 105l6 8" stroke={STEEL} strokeWidth="4" />
-      <path d="M54 25h12v12H54z" fill={GREEN} />
+      <path d="M54 25h12v12H54z" fill={BLUE} />
     </g>
   ),
-  picks: [[-22, -16, 6, GREEN], [18, 14, -6, GOLD], [2, 2, 22, '#c23a33']].map(([a, x, y, fill]) => (
+  picks: [[-22, -16, 6, BLUE], [18, 14, -6, GOLD], [2, 2, 22, '#c23a33']].map(([a, x, y, fill]) => (
     <path key={fill} transform={`translate(${x} ${y}) rotate(${a} 60 55)`} d="M60 84C48 84 34 50 38 40s40-10 44 0-10 44-22 44z" fill={fill} stroke="#fff" strokeOpacity=".5" strokeWidth="1.500" />
   )),
   head: (
@@ -252,13 +252,13 @@ const ART = {
   ),
   other: (
     <g>
-      <path d="M46 88V32l40-9v56" fill="none" stroke={GREEN} strokeWidth="7" strokeLinejoin="round" />
-      <ellipse cx="36" cy="89" rx="14" ry="10" fill={GREEN} transform="rotate(-18 36 89)" /><ellipse cx="76" cy="80" rx="14" ry="10" fill={GREEN} transform="rotate(-18 76 80)" />
+      <path d="M46 88V32l40-9v56" fill="none" stroke={BLUE} strokeWidth="7" strokeLinejoin="round" />
+      <ellipse cx="36" cy="89" rx="14" ry="10" fill={BLUE} transform="rotate(-18 36 89)" /><ellipse cx="76" cy="80" rx="14" ry="10" fill={BLUE} transform="rotate(-18 76 80)" />
     </g>
   ),
 };
 
-/** `seed` (el SKU) fija el color; sin él se usa el índigo de la marca. */
+/** `seed` (el SKU) fija el color; sin él se usa el azul de la marca. */
 export default function InstrumentArt({ art, seed, className = '' }) {
   const drawing = ART[art] ?? ART.other;
   return (

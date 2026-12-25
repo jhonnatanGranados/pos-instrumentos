@@ -8,17 +8,17 @@ import RepairBadge from '../workshop/RepairBadge.jsx';
 export default function CustomerDetail({ customer, onClose }) {
   const state = useStore();
   const { sales, total, warranties, repairs } = customerSummary(state, customer.id);
-  const heading = 'mb-2 mt-6 font-semibold';
+  const heading = 'mb-2 mt-6 font-bold';
   return (
     <Modal title={customer.name} onClose={onClose}>
-      <p><a className="font-medium text-accent underline" href={`tel:${customer.phone.replace(/[^\d+]/g, '')}`}>{customer.phone}</a></p>
-      {customer.email && <p className="break-words"><a className="font-medium text-accent underline" href={`mailto:${customer.email}`}>{customer.email}</a></p>}
+      <p><a className="font-semibold text-accent underline" href={`tel:${customer.phone.replace(/[^\d+]/g, '')}`}>{customer.phone}</a></p>
+      {customer.email && <p className="break-words"><a className="font-semibold text-accent underline" href={`mailto:${customer.email}`}>{customer.email}</a></p>}
 
       <h3 className={heading}>Garantías</h3>
       {warranties.length ? (
         <ul className="divide-y divide-line">{warranties.map((w) => (
           <li key={w.id} className="flex items-start justify-between gap-3 py-2">
-            <span><b className="font-medium">{w.name}</b><span className="block text-sm text-muted">{w.id}, serie {w.serial}. {w.active ? 'Vence' : 'Venció'} {formatDate(w.expires)}</span></span>
+            <span><b className="font-semibold">{w.name}</b><span className="block text-sm text-muted">{w.id}, serie {w.serial}. {w.active ? 'Vence' : 'Venció'} {formatDate(w.expires)}</span></span>
             <Badge tone={w.active ? 'ok' : 'neutral'}>{w.active ? 'Vigente' : 'Vencida'}</Badge>
           </li>))}</ul>
       ) : <p className="text-muted">Sin garantías.</p>}

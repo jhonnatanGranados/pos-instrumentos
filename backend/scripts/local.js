@@ -18,12 +18,13 @@ if (!existsSync(webDir)) {
 }
 const dataDir = process.env.DATA_DIR ?? join(homedir(), '.pos-instrumentos', 'pg');
 mkdirSync(dataDir, { recursive: true });
+const dbPort = process.env.DB_PORT ?? '5434';
 const db = await PGlite.create(dataDir);
-await new PGLiteSocketServer({ db, host: '127.0.0.1', port: 5434 }).start();
+await new PGLiteSocketServer({ db, host: '127.0.0.1', port: Number(dbPort) }).start();
 
 // PGlite atiende una sola conexión a la vez, por eso el grupo es de una.
 Object.assign(process.env, {
-  DB_HOST: '127.0.0.1', DB_PORT: '5434', DB_NAME: 'postgres', DB_USER: 'postgres', DB_PASSWORD: '', DB_POOL: '1',
+  DB_HOST: '127.0.0.1', DB_PORT: dbPort, DB_NAME: 'postgres', DB_USER: 'postgres', DB_PASSWORD: '', DB_POOL: '1',
   PORT: process.env.PORT ?? '5173', HOST: '127.0.0.1', WEB_DIR: webDir,
 });
 await import('../src/server.js');

@@ -88,7 +88,7 @@ export default function App() {
     <FeedbackProvider>
       <div className="flex h-full flex-col">
         <Navbar
-          shopName={state.shop.name} page={page} onSettings={() => setDialog('ajustes')}
+          shop={state.shop} units={state.cart.items.reduce((n, i) => n + i.qty, 0)} onSettings={() => setDialog('ajustes')}
         />
         <div className="flex min-h-0 flex-1">
           <Sidebar

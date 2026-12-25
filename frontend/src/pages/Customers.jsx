@@ -27,12 +27,12 @@ export default function Customers() {
   const edit = ({ summary, ...c }) => setEditing(c);
 
   const columns = [
-    { id: 'nombre', label: 'Nombre', lead: true, sort: (c) => c.name, render: (c) => <button type="button" onClick={() => setDetail(c)} className="min-h-10 text-left font-medium text-accent hover:underline">{c.name}</button> },
+    { id: 'nombre', label: 'Nombre', lead: true, sort: (c) => c.name, render: (c) => <button type="button" onClick={() => setDetail(c)} className="min-h-10 text-left font-semibold text-accent hover:underline">{c.name}</button> },
     { id: 'telefono', label: 'Teléfono', render: (c) => <span className="whitespace-nowrap">{c.phone}</span> },
     { id: 'correo', label: 'Correo', render: (c) => c.email || <span className="text-muted">Sin correo</span> },
     { id: 'garantias', label: 'Garantías vigentes', align: 'right', sort: (c) => c.summary.warranties.filter((w) => w.active).length, render: (c) => {
       const n = c.summary.warranties.filter((w) => w.active).length;
-      return n ? <span className="inline-flex items-center gap-1 font-medium text-ok"><ShieldCheck size={16} aria-hidden="true" />{n}</span> : 0;
+      return n ? <span className="inline-flex items-center gap-1 font-semibold text-ok"><ShieldCheck size={16} aria-hidden="true" />{n}</span> : 0;
     } },
     { id: 'comprado', label: 'Total comprado', align: 'right', sort: (c) => c.summary.total, render: (c) => <b>{formatMoney(c.summary.total)}</b> },
     { id: 'acciones', actions: true, render: (c) => (
@@ -41,7 +41,7 @@ export default function Customers() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1240px] p-4 pt-6 lg:p-8">
+    <div className="mx-auto max-w-[1240px] p-4 pt-6 md:p-6 lg:p-8">
       <PageHeader title="Clientes" detail={`${state.customers.length} en el directorio`}><Button icon={Plus} onClick={() => setEditing('nuevo')}>Nuevo cliente</Button></PageHeader>
       <SearchBox value={query} onChange={setQuery} placeholder="Buscar por nombre, teléfono o correo" className="mb-3 max-w-xl" />
       <Card>

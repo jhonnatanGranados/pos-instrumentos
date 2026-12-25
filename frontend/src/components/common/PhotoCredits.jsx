@@ -13,7 +13,7 @@ export default function PhotoCredits({ onClose }) {
       <ul className="divide-y divide-line">
         {products.map((p) => (
           <li key={p.id} className="py-2 text-[15px]">
-            <a href={p.photo.source} target="_blank" rel="noreferrer" className="font-medium text-accent underline">{productName(p)}</a>
+            <a href={p.photo.source} target="_blank" rel="noreferrer" className="font-semibold text-accent underline">{productName(p)}</a>
             <span className="block break-words text-sm text-muted">
               {p.photo.author}. {p.photo.licenseUrl
                 ? <a href={p.photo.licenseUrl} target="_blank" rel="noreferrer" className="underline">{p.photo.license}</a>

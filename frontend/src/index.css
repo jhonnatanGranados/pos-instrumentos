@@ -3,28 +3,30 @@
 
 /*
  * Colores del sistema. Cambia aquí la paleta y toda la app la sigue.
- * Blanco y tinta para casi todo; el color lo ponen las fotos y un solo acento:
- * el verde surf de las guitarras clásicas, en claro (--surf) y profundo (--accent).
+ * Tarjetas blancas sobre un gris azulado muy claro, azul vivo para lo que se
+ * puede tocar, y azul marino con celeste (--navy, --cyan) para la portada.
  */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
+  --bg: #f4f7fc;
   --surface: #ffffff;
-  --sunk: #f3f5f4;
-  --ink: #111514;
-  --muted: #5d6664;
-  --line: #e5e9e7;
-  --brand: #111514;
-  --brand-hover: #333a38;
+  --sunk: #edf2fa;
+  --ink: #071426;
+  --muted: #536179;
+  --line: #e0e7f1;
+  --brand: #0b5cd5;
+  --brand-hover: #094cb1;
+  --brand-deep: #1c4697;
   --on-brand: #ffffff;
-  --accent: #0b6a50;
-  --accent-hover: #085540;
-  --on-accent: #ffffff;
-  --bar: #dbe3e0;
-  --ok: #0b6a50;
-  --warn: #8a5200;
-  --bad: #b3261e;
-  --bad-soft: #fbeae8;
+  --accent: #0b5cd5;
+  --pill: #071426;
+  --on-pill: #ffffff;
+  --bar: #cfdef6;
+  --ok: #0a6b45;
+  --warn: #8f4d00;
+  --bad: #b4232c;
+  --bad-soft: #fdebec;
+  --shade: 15 42 84;
 }
 
 /* Modo oscuro: sigue al sistema, o al atributo data-theme si existe. */
@@ -35,23 +37,25 @@
 
 @utility theme-dark {
   color-scheme: dark;
-  --bg: #0e1110;
-  --surface: #141817;
-  --sunk: #1e2422;
-  --ink: #eef3f1;
-  --muted: #9ca7a3;
-  --line: #29302e;
-  --brand: #eef3f1;
-  --brand-hover: #ffffff;
-  --on-brand: #111514;
-  --accent: #6fd3ae;
-  --accent-hover: #8be0c0;
-  --on-accent: #06251b;
-  --bar: #323b38;
-  --ok: #6fd3ae;
-  --warn: #eebd6a;
-  --bad: #ff9d94;
-  --bad-soft: #3d1c19;
+  --bg: #06101f;
+  --surface: #0d1a2e;
+  --sunk: #16263f;
+  --ink: #eef4ff;
+  --muted: #9dadc6;
+  --line: #20324f;
+  --brand: #1c6bea;
+  --brand-hover: #3a80f2;
+  --brand-deep: #1f55b8;
+  --on-brand: #ffffff;
+  --accent: #7db2ff;
+  --pill: #eef4ff;
+  --on-pill: #071426;
+  --bar: #274168;
+  --ok: #69d7a5;
+  --warn: #f3bd6c;
+  --bad: #ff9ea3;
+  --bad-soft: #421a22;
+  --shade: 0 0 0;
 }
 
 @theme inline {
@@ -64,19 +68,22 @@
   --color-line: var(--line);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
+  --color-brand-deep: var(--brand-deep);
   --color-on-brand: var(--on-brand);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-on-accent: var(--on-accent);
+  --color-pill: var(--pill);
+  --color-on-pill: var(--on-pill);
   --color-bar: var(--bar);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
-  /* Iguales en ambos modos: campo de la portada y fondo de las fotos. */
-  --color-surf: #cdebdf;
-  --color-surf-ink: #0f2019;
-  --color-photo: #f3f5f4;
+  /* Iguales en ambos modos. */
+  --color-navy: #051225;
+  --color-cyan: #35d3f2;
+  --color-photo: #ffffff;
+  --shadow-soft: 0 1px 2px rgb(var(--shade) / 0.04), 0 10px 28px -10px rgb(var(--shade) / 0.14);
+  --shadow-lift: 0 2px 4px rgb(var(--shade) / 0.06), 0 22px 44px -14px rgb(var(--shade) / 0.28);
 }
 
 @layer base {
@@ -84,14 +91,22 @@
   body { @apply bg-bg text-ink font-sans antialiased; }
   button:not(:disabled), select, summary, label:has(input[type='file']) { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  dialog::backdrop { background: rgb(14 17 16 / 0.4); }
-  b { font-weight: 600; }
+  dialog::backdrop { background: rgb(5 18 37 / 0.55); }
+  b { font-weight: 700; }
   /* Sin flechas en campos numéricos: estorban y cambian el valor al rodar. */
   input[type='number'] { appearance: textfield; }
   input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 }
 
 @utility num { font-variant-numeric: tabular-nums; }
+
+/* Fondo de escenario: azul marino con un aro de luz celeste detrás del instrumento. */
+@utility halo {
+  background:
+    radial-gradient(circle at 50% 46%, #0000 37%, #35d3f2 38% 39.5%, #35d3f233 41%, #0000 52%),
+    radial-gradient(ellipse at 50% 100%, #1a7fa8 0%, #0000 55%),
+    #0a1a2f;
+}
 
 /* Borde dentado del comprobante. */
 .ticket-paper {
